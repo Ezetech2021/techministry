@@ -6,7 +6,7 @@ export const platformModules = [
     name: "Pages and content",
     short: "Unlimited pages, blogs, and forms that anyone on your team can edit.",
     points: [
-      "Drag-and-drop page sections that keep your design consistent",
+      "Add, edit and reorder page sections without breaking your design",
       "Menus with as many levels as you need",
       "Several editors, each with the right level of access",
       "Private pages for leaders, members, or volunteers",

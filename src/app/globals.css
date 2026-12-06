@@ -240,3 +240,31 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Church admin */
+.cadmin-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+.cadmin-nav a { padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; }
+.cadmin-nav a[aria-current="page"], .cadmin-nav a:hover { background: var(--brand-tint); color: var(--brand-dark); }
+.cadmin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
+.cadmin-cards > * { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: var(--ink); }
+.cadmin-cards strong { display: block; font-size: 1.8rem; font-family: var(--font-head); }
+.block-list { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 14px; }
+.block-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
+.block-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.block-tools { display: flex; gap: 6px; }
+.block-tools button, .item-row button { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; }
+.block-tools button:disabled { opacity: .4; cursor: default; }
+.items-field { border: 0; padding: 0; margin: 0; }
+.items-field legend { font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
+.item-row { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px; margin-bottom: 8px; }
+.link-btn { background: none; border: 0; color: var(--brand); font: inherit; font-weight: 600; cursor: pointer; padding: 4px 0; }
+.add-block { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--paper-2); padding: 12px; border-radius: var(--radius); }
+.add-block select { padding: 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.theme-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; border: 0; padding: 0; margin: 0; }
+.theme-pick label { border: 2px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; display: grid; gap: 6px; background: var(--white); }
+.theme-pick label:has(input:checked) { border-color: var(--brand); }
+.swatches { display: flex; gap: 4px; }
+.swatches span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); }
+.inline-form { display: inline; }
+@media (max-width: 640px) { .item-row { grid-template-columns: 1fr; } }

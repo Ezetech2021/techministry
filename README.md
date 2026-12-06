@@ -42,3 +42,18 @@ Search the code for `PLACEHOLDER`. The main ones are the final domain, address, 
 ## Not in Phase 1
 
 Payments (the provider is on hold), email sending, the client portal, and the church site builder come in later phases.
+
+## Church websites (Phase 2)
+
+Each church gets a site at `<slug>.TENANT_BASE_DOMAIN` (or its own domain) with pages built from
+sections, sermons, events with registration, and online giving.
+
+Try it locally:
+
+1. Start with `MARKETING_HOSTS=localhost:3000 TENANT_BASE_DOMAIN=localhost npm run dev`.
+2. Sign in at http://localhost:3000/admin and open **Churches** to create one. A temporary
+   password for the church's editor is shown once.
+3. Visit `http://<slug>.localhost:3000` for the public site and `/admin` there for the editor.
+
+Payments run through `src/lib/payments`. Until a provider is chosen, the test provider records
+gifts and tickets and charges nothing; every screen says so.
