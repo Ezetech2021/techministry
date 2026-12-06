@@ -4,6 +4,9 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Makes `wrangler deploy` build the OpenNext bundle when it's missing, so Cloudflare's default
+  // deploy command works even if the dashboard build settings weren't changed.
+  "build": { "command": "test -f .open-next/worker.js || npx opennextjs-cloudflare build" },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
   // Plain settings. Secrets (DATABASE_URL, SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD) are set
