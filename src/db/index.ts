@@ -16,13 +16,14 @@ async function connect(): Promise<DB> {
   if (url) {
     const { default: postgres } = await import("postgres");
     const { drizzle } = await import("drizzle-orm/postgres-js");
-    db = drizzle(postgres(url, { max: 5 }), { schema }) as unknown as DB;
+    db = drizzle(postgres(url, { max: 5, prepare: false }) /* prepare:false works with poolers like Neon and PgBouncer */, { schema }) as unknown as DB;
     for (const stmt of ddl.split(";").map((s) => s.trim()).filter(Boolean)) await db.execute(sql.raw(stmt));
   } else {
     // Local development: an embedded Postgres stored in .data/pglite. No setup needed.
     const { PGlite } = await import("@electric-sql/pglite");
     const { drizzle } = await import("drizzle-orm/pglite");
-    const dir = process.env.PGLITE_DIR ?? ".data/pglite";
+    // On Vercel without DATABASE_URL only /tmp is writable, so data there is temporary (demo only).
+    const dir = process.env.PGLITE_DIR ?? (process.env.VERCEL ? "/tmp/pglite" : ".data/pglite");
     const { mkdirSync } = await import("node:fs");
     mkdirSync(dir, { recursive: true });
     const client = new PGlite(dir);
