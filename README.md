@@ -57,3 +57,22 @@ Try it locally:
 
 Payments run through `src/lib/payments`. Until a provider is chosen, the test provider records
 gifts and tickets and charges nothing; every screen says so.
+
+## Deploying to Cloudflare Workers
+
+The app runs on Cloudflare Workers through the OpenNext adapter (`@opennextjs/cloudflare`).
+Cloudflare has no Postgres of its own, so use a hosted Postgres such as Neon (free tier works).
+
+1. Create a Postgres database and copy its connection string.
+2. Cloudflare dashboard → Workers & Pages → Create → Import a repository → this repo.
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+3. In the Worker's Settings → Variables and Secrets, add secrets `DATABASE_URL`,
+   `SESSION_SECRET` (any long random string), `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+   Plain settings (`MARKETING_HOSTS`, `TENANT_BASE_DOMAIN`) live in `wrangler.jsonc`.
+4. Optional: put the database behind Hyperdrive and uncomment the `hyperdrive` binding.
+
+Church sites need a real domain with a wildcard route (`*.TENANT_BASE_DOMAIN/*`); the
+`workers.dev` address always shows the sales site.
+
+Test the Worker locally: put the same values in `.dev.vars`, then `npm run cf:preview`.

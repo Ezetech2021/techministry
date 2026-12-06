@@ -21,3 +21,9 @@ describe("classifyHost", () => {
     expect(classifyHost("a.b.techministry.app", marketing, base)).toEqual({ kind: "marketing" });
   });
 });
+
+import { classifyHost as ch } from "@/lib/tenant";
+import { it as it2, expect as ex2 } from "vitest";
+it2("serves the sales site on Cloudflare workers.dev previews", () => {
+  ex2(ch("techministry.oliver.workers.dev", [], "techministry.app")).toEqual({ kind: "marketing" });
+});

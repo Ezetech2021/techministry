@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "techministry",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "observability": { "enabled": true },
+  // Plain settings. Secrets (DATABASE_URL, SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD) are set
+  // with `wrangler secret put` or in the Cloudflare dashboard, never in this file.
+  "vars": {
+    "MARKETING_HOSTS": "techministry.com,www.techministry.com",
+    "TENANT_BASE_DOMAIN": "techministry.app"
+  }
+  // Optional, recommended once a database exists: connection pooling through Hyperdrive.
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive-config-id>" }]
+}
