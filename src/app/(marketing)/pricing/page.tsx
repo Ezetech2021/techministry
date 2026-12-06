@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CompareTable, CtaBand, Faq, PageHero, PlanGrid, SectionHead } from "@/components/Blocks";
+import { CompareFootnote, CompareTable, CtaBand, Faq, PageHero, PlanGrid, SectionHead } from "@/components/Blocks";
 import { pricingFaqs } from "@/content/marketing";
 
 export const metadata: Metadata = { title: "Plans and pricing", description: "Church website plans with no upfront design cost, from self-managed websites to full marketing support." };
@@ -25,6 +25,7 @@ export default function PricingPage() {
         <div className="container">
           <SectionHead title="Compare all plans" />
           <CompareTable />
+          <CompareFootnote />
         </div>
       </section>
       <section className="section alt"><div className="container"><SectionHead center title="Pricing questions" /><Faq items={pricingFaqs} /></div></section>

@@ -31,6 +31,7 @@ export type Plan = {
   bestFor: string;
   monthly: number; // USD per month
   minimumMonths: number;
+  savings?: number; // USD per month saved compared with buying each service on its own
   badge?: string;
   features: string[];
 };
@@ -80,6 +81,7 @@ export const plans: Plan[] = [
     bestFor: "Ministries ready to be found by more local people",
     monthly: 799,
     minimumMonths: 12,
+    savings: 948,
     features: [
       "Everything in Thrive",
       "Up to 6 hours of content updates each month",
@@ -97,6 +99,7 @@ export const plans: Plan[] = [
     bestFor: "Ministries investing in steady, long-term growth",
     monthly: 1499,
     minimumMonths: 12,
+    savings: 1854,
     badge: "Best value",
     features: [
       "Everything in Impact",
@@ -115,6 +118,7 @@ export const plans: Plan[] = [
     bestFor: "Organizations that need a part-time marketing director",
     monthly: 3999,
     minimumMonths: 12,
+    savings: 4354,
     features: [
       "Everything in Grow",
       "Up to 12 hours of content updates each month",

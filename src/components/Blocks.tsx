@@ -55,6 +55,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
         {formatPrice(plan.monthly)}<small>/month</small>
       </div>
       <div style={{ fontSize: "0.92rem" }}><strong>Best for:</strong> {plan.bestFor}</div>
+      {plan.savings && <div className="savings">Save {formatPrice(plan.savings)}/mo compared with regular prices</div>}
       <ul className="checklist">
         {plan.features.map((f) => <li key={f}>{f}</li>)}
       </ul>
@@ -78,7 +79,7 @@ const Y = () => <span className="yes" aria-label="Included">✓</span>;
 const N = () => <span aria-label="Not included">–</span>;
 
 export function CompareTable() {
-  const rows: { group?: string; label?: string; note?: string; cells?: ReactNode[] }[] = [
+  const rows: { group?: string; label?: string; note?: string; total?: boolean; cells?: ReactNode[] }[] = [
     { group: "Website and platform" },
     { label: "Custom design, $0 upfront", cells: plans.map(() => <Y key="y" />) },
     { label: "All platform modules", cells: plans.map(() => <Y key="y" />) },
@@ -93,10 +94,14 @@ export function CompareTable() {
     { label: "Scheduled strategy consulting", note: "Regularly $250/hr", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
     { label: "Monthly performance reporting", note: "Included with marketing services", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
     { label: "Search and AI-answer optimization", note: "Regularly $299/mo", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
-    { label: "Ad management across major networks", note: "Regularly $699/mo, ad spend separate", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
-    { label: "Google Ad Grants management", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
-    { label: "Email marketing and social media", cells: plans.map((p) => (p.id === "grow" || p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
-    { label: "Dedicated strategist", cells: plans.map((p) => (p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Ad management on Meta, Google, Bing, LinkedIn, and YouTube", note: "Regularly $699/mo, plus ad spend", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Google Ad Grants management ($10K/mo in free ads)", note: "Regularly $499/mo", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Email marketing and automation", note: "Regularly $299/mo", cells: plans.map((p) => (p.id === "grow" || p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Social media management", note: "Regularly $499/mo", cells: plans.map((p) => (p.id === "grow" || p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Content writing", note: "Regularly $150/hr, up to 4 hrs/mo", cells: plans.map((p) => (p.id === "grow" || p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Annual marketing plan", note: "Regularly $2,500 one-time", cells: plans.map((p) => (p.id === "grow" || p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Fractional marketing director", note: "Regularly $5,000/mo", cells: plans.map((p) => (p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Your monthly savings", total: true, cells: plans.map((p) => (p.savings ? <strong key="s">{formatPrice(p.savings)}/mo</strong> : <N key="n" />)) },
   ];
   return (
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Plan comparison">
@@ -115,7 +120,7 @@ export function CompareTable() {
               <tr key={i} className="group"><td colSpan={plans.length + 1}>{r.group}</td></tr>
             ) : (
               <tr key={i}>
-                <th scope="row" style={{ fontWeight: 500 }}>
+                <th scope="row" style={{ fontWeight: r.total ? 700 : 500 }}>
                   {r.label}
                   {r.note && <><br /><small className="form-note">{r.note}</small></>}
                 </th>
@@ -127,6 +132,10 @@ export function CompareTable() {
       </table>
     </div>
   );
+}
+
+export function CompareFootnote() {
+  return <p className="form-note center" style={{ marginTop: 14 }}>Regular prices are what each service costs when bought on its own. One-time items are spread over 12 months in the savings.</p>;
 }
 
 export function CtaBand({ title, lead, primary = { href: "/consultation", label: "Book a consultation" } }: { title: string; lead?: string; primary?: { href: string; label: string } }) {
