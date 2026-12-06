@@ -26,7 +26,7 @@ The first staff account is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` when 
 
 ## How it is organized
 
-- `src/config/site.ts`: company details, contact info, and the five plans with prices. **Edit this file to change names, phone numbers, and prices.**
+- `src/config/site.ts`: company details, contact info, and the five plans with prices. **Edit this file to change names, phone numbers, and prices.** Plan prices are final.
 - `src/content/`: marketing copy, designs, blog posts, help articles, guides, and videos.
 - `src/app/(marketing)/`: every public page of the sales site.
 - `src/app/admin/`: staff sign-in and the lead inbox (status and notes per lead).
@@ -37,7 +37,7 @@ The first staff account is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` when 
 
 ## Placeholders to replace before launch
 
-Search the code for `PLACEHOLDER`. The main ones are the final domain, phone numbers, address, legal name, team, company story, job openings, legal pages, and the sample reviews (marked "Sample" on the site). Prices start at placeholder figures in `src/config/site.ts`.
+Search the code for `PLACEHOLDER`. The main ones are the final domain, address, legal name, team, company story, job openings, legal pages, and the sample reviews (marked "Sample" on the site).
 
 ## Not in Phase 1
 

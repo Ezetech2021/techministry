@@ -1,14 +1,14 @@
 // Company details and plans. Edit this one file to change names, contact
 // details, and prices across the whole site.
-// PLACEHOLDER values are marked; replace them before launch.
+// PLACEHOLDER values are marked; replace them before launch. Plan prices are final (confirmed 6 Dec 2026).
 
 export const site = {
   name: "TechMinistry",
   tagline: "Websites and growth tools for churches and ministries",
   url: "https://www.techministry.com", // PLACEHOLDER: final domain
   email: "hello@techministry.com", // PLACEHOLDER
-  salesPhone: "", // PLACEHOLDER: shown in the top bar once set
-  supportPhone: "", // PLACEHOLDER
+  salesPhone: "(574) 344-7223",
+  supportPhone: "(574) 344-7223",
   city: "", // PLACEHOLDER: e.g. "Dallas, TX"
   legalName: "TechMinistry", // PLACEHOLDER: registered company name
   social: [] as { label: string; href: string }[],
@@ -29,7 +29,7 @@ export type Plan = {
   group: "website" | "growth";
   summary: string;
   bestFor: string;
-  monthly: number; // USD per month. PLACEHOLDER prices, set your own.
+  monthly: number; // USD per month
   minimumMonths: number;
   badge?: string;
   features: string[];
@@ -68,6 +68,7 @@ export const plans: Plan[] = [
       "Up to 4 hours of content updates each month",
       "Faster handling of support requests",
       "A monthly site check-up and tune-up",
+      "Performance monitoring",
       "A 30-minute planning call each month",
     ],
   },

@@ -134,6 +134,8 @@ p { margin: 0 0 1em; }
 .compare thead th:first-child { background: var(--paper-2); }
 .compare .group td { background: var(--brand-tint); font-weight: 700; text-align: left; }
 .yes { color: var(--ok); font-weight: 800; }
+.compare .col-featured { background: #fbefe9; }
+.compare thead th.col-featured { background: #f7dccf; color: var(--accent-dark); }
 
 /* FAQ */
 .faq { max-width: 820px; margin-inline: auto; }

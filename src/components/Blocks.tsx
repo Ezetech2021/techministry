@@ -78,7 +78,7 @@ const Y = () => <span className="yes" aria-label="Included">✓</span>;
 const N = () => <span aria-label="Not included">–</span>;
 
 export function CompareTable() {
-  const rows: { group?: string; label?: string; cells?: ReactNode[] }[] = [
+  const rows: { group?: string; label?: string; note?: string; cells?: ReactNode[] }[] = [
     { group: "Website and platform" },
     { label: "Custom design, $0 upfront", cells: plans.map(() => <Y key="y" />) },
     { label: "All platform modules", cells: plans.map(() => <Y key="y" />) },
@@ -89,9 +89,12 @@ export function CompareTable() {
     { label: "Monthly content updates", cells: ["–", "4 hrs", "6 hrs", "8 hrs", "12 hrs"] },
     { label: "Support level", cells: ["Standard", "Priority", "Priority", "Premier", "Premier"] },
     { label: "Planning time", cells: ["–", "30 min/mo", "1 hr/mo", "Weekly, then monthly", "Weekly"] },
-    { group: "Marketing" },
-    { label: "Search and AI-answer optimization", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
-    { label: "Ad management and Ad Grants", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { group: "Marketing services (regular price if bought on their own)" },
+    { label: "Scheduled strategy consulting", note: "Regularly $250/hr", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Monthly performance reporting", note: "Included with marketing services", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Search and AI-answer optimization", note: "Regularly $299/mo", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Ad management across major networks", note: "Regularly $699/mo, ad spend separate", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
+    { label: "Google Ad Grants management", cells: plans.map((p) => (p.group === "growth" ? <Y key="y" /> : <N key="n" />)) },
     { label: "Email marketing and social media", cells: plans.map((p) => (p.id === "grow" || p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
     { label: "Dedicated strategist", cells: plans.map((p) => (p.id === "ascend" ? <Y key="y" /> : <N key="n" />)) },
   ];
@@ -102,7 +105,7 @@ export function CompareTable() {
           <tr>
             <th scope="col">Feature</th>
             {plans.map((p) => (
-              <th key={p.id} scope="col">{p.name}<br /><small>{formatPrice(p.monthly)}/mo</small></th>
+              <th key={p.id} scope="col" className={p.badge === "Most popular" ? "col-featured" : undefined}>{p.name}<br /><small>{formatPrice(p.monthly)}/mo</small></th>
             ))}
           </tr>
         </thead>
@@ -112,8 +115,11 @@ export function CompareTable() {
               <tr key={i} className="group"><td colSpan={plans.length + 1}>{r.group}</td></tr>
             ) : (
               <tr key={i}>
-                <th scope="row" style={{ fontWeight: 500 }}>{r.label}</th>
-                {r.cells!.map((c, j) => <td key={j}>{c}</td>)}
+                <th scope="row" style={{ fontWeight: 500 }}>
+                  {r.label}
+                  {r.note && <><br /><small className="form-note">{r.note}</small></>}
+                </th>
+                {r.cells!.map((c, j) => <td key={j} className={plans[j].badge === "Most popular" ? "col-featured" : undefined}>{c}</td>)}
               </tr>
             ),
           )}
