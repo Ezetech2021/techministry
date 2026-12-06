@@ -24,6 +24,7 @@ export default async function LeadInbox({ searchParams }: Props) {
       <div className="admin-bar">
         <Logo href="/admin" />
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <Link href="/admin/churches">Churches</Link>
           <span className="form-note">{user.email}</span>
           <form action={signOutAction}><button className="btn btn-secondary">Sign out</button></form>
         </div>

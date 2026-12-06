@@ -11,8 +11,8 @@ export function classifyHost(rawHost: string | null, marketingHosts: string[], t
   if (!host || marketingHosts.includes(host)) return { kind: "marketing" };
   const bare = host.replace(/:\d+$/, "");
   if (marketingHosts.some((h) => h.replace(/:\d+$/, "") === bare)) return { kind: "marketing" };
-  // Vercel preview deployments and local IPs get the marketing site.
-  if (bare.endsWith(".vercel.app") || /^\d+\.\d+\.\d+\.\d+$/.test(bare) || bare === "localhost") return { kind: "marketing" };
+  // Hosting previews (Cloudflare workers.dev, Vercel) and local IPs get the marketing site.
+  if (bare.endsWith(".workers.dev") || bare.endsWith(".vercel.app") || /^\d+\.\d+\.\d+\.\d+$/.test(bare) || bare === "localhost") return { kind: "marketing" };
   const base = tenantBase.toLowerCase();
   if (bare === base || bare === `www.${base}`) return { kind: "marketing" };
   if (bare.endsWith(`.${base}`)) {
