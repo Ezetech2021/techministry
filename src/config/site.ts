@@ -6,7 +6,7 @@ export const site = {
   name: "TechMinistry",
   tagline: "Websites and growth tools for churches and ministries",
   url: "https://www.techministry.com", // PLACEHOLDER: final domain
-  email: "hello@techministry.com", // PLACEHOLDER
+  email: "cobaltlabsinfo@gmail.com",
   salesPhone: "(574) 344-7223",
   supportPhone: "(574) 344-7223",
   city: "", // PLACEHOLDER: e.g. "Dallas, TX"
