@@ -67,18 +67,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section alt" aria-labelledby="team">
-        <div className="container">
-          <SectionHead center title="The team behind TechMinistry" />
-          <div className="about-team">
-            <article className="card about-member">
-              <Image src={founder.photo} alt="" width={767} height={959} sizes="300px" />
-              <div><h3 id="team">{founder.name}</h3><p>{founder.role}</p></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section className="section">
         <div className="container">
           <div className="card about-contact">
