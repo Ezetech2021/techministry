@@ -2,17 +2,21 @@ import Link from "next/link";
 import { mainNav, site } from "@/config/site";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
+import { PhoneIcon, telHref } from "./Phone";
 
 export function SiteHeader() {
+  const phone = site.salesPhone || site.supportPhone;
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
       <div className="topbar">
         <div className="container">
-          {site.salesPhone && <a href={`tel:${site.salesPhone.replace(/\D/g, "")}`}>Sales: {site.salesPhone}</a>}
-          {site.supportPhone && <a href={`tel:${site.supportPhone.replace(/\D/g, "")}`}>Support: {site.supportPhone}</a>}
-          <Link href="/support">Support</Link>
-          <Link href="/sign-in">Client sign in</Link>
+          {phone && (
+            <a href={telHref(phone)} className="topbar-call" aria-label={`Call us at ${phone}`}>
+              <PhoneIcon />{phone}
+            </a>
+          )}
+          <Link href="/sign-in" className="topbar-signin">Client sign in</Link>
         </div>
       </div>
       <header className="site-header">
