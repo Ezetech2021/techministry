@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PageHero, SectionHead } from "@/components/Blocks";
 import { LeadForm } from "@/components/LeadForm";
-import { guides, posts } from "@/content/resources";
+import { Shelf } from "@/components/Shelf";
+import { guides } from "@/content/resources";
+import { resourceTabs } from "@/content/shelves";
 
 export const metadata: Metadata = { title: "Resources", description: "Guides, videos, articles, and free tools for church websites." };
 
@@ -43,8 +45,8 @@ export default function ResourcesPage() {
       </section>
       <section className="section">
         <div className="container">
-          <SectionHead title="Latest from the blog" />
-          <div className="grid grid-3">{posts.map((p) => <Link key={p.slug} href={`/blog/${p.slug}`} className="card card-link"><h3>{p.title}</h3><p>{p.excerpt}</p></Link>)}</div>
+          <SectionHead title="Read, watch, and learn" />
+          <Shelf label="Resource types" tabs={resourceTabs} />
         </div>
       </section>
       <section className="section dark">

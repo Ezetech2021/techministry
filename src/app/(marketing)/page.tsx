@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { CtaBand, PlanGrid, SectionHead } from "@/components/Blocks";
-import { DesignGallery } from "@/components/DesignGallery";
-import { platformModules, reviews, stats } from "@/content/marketing";
+import { Shelf } from "@/components/Shelf";
+import { homeTabs } from "@/content/shelves";
+import { reviews, stats } from "@/content/marketing";
 
 const benefits = [
   ["Easy to find", "Pages built for search, so people nearby find you when they look for a church."],
@@ -67,20 +67,8 @@ export default function HomePage() {
 
       <section className="section alt">
         <div className="container">
-          <SectionHead eyebrow="The platform" title="One system instead of a dozen tools" lead="Content, giving, people, events, and outreach share one login and one database, so they work together." />
-          <div className="grid grid-4">
-            {platformModules.slice(0, 8).map((m) => (
-              <Link key={m.id} href={`/platform#${m.id}`} className="card card-link"><h3>{m.name}</h3><p>{m.short}</p></Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHead eyebrow="Designs" title="Starting points, made yours" lead="Every design is rebuilt around your colors, photos, and content." />
-          <Suspense><DesignGallery limit={3} /></Suspense>
-          <div className="center" style={{ marginTop: 28 }}><Link href="/websites" className="btn btn-secondary">Browse all designs</Link></div>
+          <SectionHead eyebrow="Explore" title="Everything in one place" lead="Designs, platform tools, plans, and resources. Pick a tab to look around." />
+          <Shelf label="Explore TechMinistry" tabs={homeTabs} />
         </div>
       </section>
 

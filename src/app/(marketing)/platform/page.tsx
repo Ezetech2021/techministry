@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHero, SectionHead } from "@/components/Blocks";
+import { Shelf } from "@/components/Shelf";
 import { platformModules } from "@/content/marketing";
+import { platformTabs } from "@/content/shelves";
 
 export const metadata: Metadata = { title: "The TechMinistry platform", description: "Pages, sermons, giving, events, people, courses, outreach, and hosting in one church platform." };
 
@@ -21,9 +23,7 @@ export default function PlatformPage() {
       <section className="section">
         <div className="container">
           <SectionHead title="Eight modules, one login" />
-          <div className="grid grid-4">
-            {platformModules.map((m) => <a key={m.id} href={`#${m.id}`} className="card card-link"><h3>{m.name}</h3><p>{m.short}</p></a>)}
-          </div>
+          <Shelf label="Module groups" tabs={platformTabs} />
         </div>
       </section>
       {platformModules.map((m, i) => (

@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHero, PlanGrid, SectionHead } from "@/components/Blocks";
+import { Shelf } from "@/components/Shelf";
+import { growthTabs } from "@/content/shelves";
 
 export const metadata: Metadata = { title: "Church marketing and growth", description: "Search, ads, Google Ad Grants, email, and social media for churches and ministries." };
-
-const services = [
-  ["Search and AI answers", "Show up when people search for a church, and in AI-generated answers."],
-  ["Ads and Ad Grants", "Search and social ads, plus free Google Ad Grants for eligible nonprofits."],
-  ["Social media", "A steady calendar of posts that sound like you."],
-  ["Content", "Blog posts, pages, and sermon summaries that bring in visitors."],
-  ["Email", "Newsletters and automatic welcome emails for new guests."],
-  ["Reporting", "A clear monthly report on what's working."],
-];
 
 export default function GrowthPage() {
   return (
@@ -26,7 +19,7 @@ export default function GrowthPage() {
       <section className="section alt">
         <div className="container">
           <SectionHead title="What we do" />
-          <div className="grid grid-3">{services.map(([t, d]) => <div key={t} className="card"><h3>{t}</h3><p>{d}</p></div>)}</div>
+          <Shelf label="Growth" tabs={growthTabs} />
         </div>
       </section>
       <section className="section">

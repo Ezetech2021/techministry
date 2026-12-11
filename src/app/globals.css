@@ -297,3 +297,38 @@ p { margin: 0 0 1em; }
 .pi-banner { padding: clamp(64px, 9vw, 104px) 20px clamp(40px, 6vw, 64px); }
 .pi-h2 { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; max-width: 22ch; margin: 0 auto 22px; color: var(--pi-navy); }
 @media (max-width: 640px) { .pi-compare { grid-template-columns: 1fr; } }
+
+/* Shelf: tabbed horizontal card carousel */
+.shelf { position: relative; }
+.shelf-tabs { position: relative; display: inline-flex; gap: 4px; padding: 5px; margin: 0 0 26px; background: var(--white); border: 1px solid var(--line); border-radius: 999px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.shelf-tabs::-webkit-scrollbar { display: none; }
+.shelf-tabs [role="tab"] { position: relative; z-index: 1; border: 0; background: none; border-radius: 999px; padding: 9px 18px; font: inherit; font-weight: 650; font-size: 0.95rem; color: var(--ink); cursor: pointer; white-space: nowrap; transition: color 0.25s; }
+.shelf-tabs [role="tab"][aria-selected="true"] { color: #fff; }
+.shelf-tabs [role="tab"]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.shelf-pill { position: absolute; top: 5px; bottom: 5px; left: 0; border-radius: 999px; background: var(--ink); transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.2, 1), width 0.35s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.shelf-stage { position: relative; }
+.shelf-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 6px 2px 24px; margin: 0 -2px; animation: shelf-in 0.45s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.shelf-track::-webkit-scrollbar { display: none; }
+@keyframes shelf-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.shelf-card { flex: 0 0 clamp(240px, 26vw, 300px); scroll-snap-align: start; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); transition: transform 0.25s, box-shadow 0.25s; }
+.shelf-card.wide { flex-basis: clamp(300px, 46vw, 560px); }
+.shelf-card:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1); color: var(--ink); }
+.shelf-card:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.shelf-visual { aspect-ratio: 5 / 3; display: grid; place-items: center; overflow: hidden; }
+.shelf-card.wide .shelf-visual { aspect-ratio: auto; height: 100%; min-height: 180px; max-height: 280px; }
+.shelf-card.wide .shelf-visual svg { width: 100%; height: 100%; object-fit: cover; }
+.shelf-glyph { font-family: var(--font-head); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: #fff; padding: 0 20px; text-align: center; line-height: 1.1; }
+.shelf-dots { display: flex; gap: 6px; justify-content: center; padding: 12px 0 0; }
+.shelf-dots span { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15); }
+.shelf-body { padding: 14px 20px 20px; }
+.shelf-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent, #c0582f); margin-bottom: 4px; }
+.shelf-body h3 { font-size: 1.15rem; margin: 0 0 4px; }
+.shelf-body p { margin: 0; font-size: 0.95rem; color: var(--muted, #5b625f); }
+.shelf-arrow { position: absolute; top: calc(50% - 32px); width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.94); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14); display: grid; place-items: center; cursor: pointer; z-index: 2; transition: transform 0.2s; }
+.shelf-arrow:hover { transform: scale(1.08); }
+.shelf-arrow[hidden] { display: none; }
+.shelf-arrow svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.shelf-arrow.next { right: -12px; }
+.shelf-arrow.prev { left: -12px; }
+@media (hover: none) { .shelf-arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .shelf-track { animation: none; scroll-behavior: auto; } .shelf-pill, .shelf-card { transition: none; } }
