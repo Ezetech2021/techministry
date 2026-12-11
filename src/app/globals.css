@@ -276,3 +276,24 @@ p { margin: 0 0 1em; }
 .founder-role { color: var(--brand); font-weight: 650; margin-top: -0.3em; }
 .founder p { max-width: 62ch; }
 @media (max-width: 760px) { .founder { grid-template-columns: 1fr; } .founder-photo { max-width: 320px; } }
+
+/* Pricing intro (light, minimalist) */
+.pi { --pi-navy: #182230; --pi-gold: #C9822B; --pi-cream: #FDF6EE; background: #fff; color: var(--pi-navy); text-align: center; font-family: var(--font-body); }
+.pi-hero { position: relative; padding: clamp(64px, 10vw, 112px) 20px clamp(48px, 7vw, 80px); background: radial-gradient(ellipse 60% 70% at 50% 45%, var(--pi-cream) 0%, rgba(253, 246, 238, 0.6) 45%, #fff 75%); }
+.pi-eyebrow { margin: 0 0 18px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pi-gold); }
+.pi-wide { letter-spacing: 0.22em; }
+.pi-title { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.03em; font-size: clamp(2.3rem, 6.4vw, 4.6rem); line-height: 1.06; max-width: 22ch; margin: 0 auto 26px; color: var(--pi-navy); }
+.pi-gold, .pi-price.pi-gold { color: var(--pi-gold); }
+.pi-title .pi-gold { display: block; }
+.pi-lead { max-width: 56ch; margin: 0 auto; font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.75; color: #556070; }
+.pi-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin: 0 auto; padding: 24px 20px 8px; }
+.pi-card { border-radius: 16px; padding: 44px 28px 28px; }
+.pi-card-muted { background: #F7F7F7; border: 1px solid #E6E6E6; }
+.pi-card-hi { background: var(--pi-cream); border: 1px solid #F0D7B4; }
+.pi-price { margin: 0 0 28px; font-weight: 800; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; color: #556070; }
+.pi-price s { text-decoration-thickness: 3px; }
+.pi-tag { margin: 0; padding: 9px 14px; border-radius: 8px; background: #F8E4CC; color: #A0661F; font-size: 0.95rem; }
+.pi-card-muted .pi-tag { background: #F3E6DA; }
+.pi-banner { padding: clamp(64px, 9vw, 104px) 20px clamp(40px, 6vw, 64px); }
+.pi-h2 { font-family: var(--font-body); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; max-width: 22ch; margin: 0 auto 22px; color: var(--pi-navy); }
+@media (max-width: 640px) { .pi-compare { grid-template-columns: 1fr; } }
