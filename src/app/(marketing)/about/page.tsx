@@ -88,6 +88,7 @@ export default function AboutPage() {
             </div>
             <ul>
               <li><span className="about-ic"><Ic d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></span><div><strong>Phone</strong><a href={`tel:${site.salesPhone.replace(/\D/g, "")}`}>{site.salesPhone}</a></div></li>
+              <li><span className="about-ic"><Ic d="M3 6h18v12H3zM3 7l9 6 9-6" /></span><div><strong>Email</strong><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
               <li><span className="about-ic"><Ic d="M4 6h16v13H4zM4 10h16M8 3v4M16 3v4" /></span><div><strong>Consultations</strong><Link href="/consultation">Book a time that suits you</Link></div></li>
             </ul>
           </div>
