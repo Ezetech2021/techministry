@@ -63,6 +63,7 @@ export function LeadForm({ kind, inline = false, hidden = {} }: { kind: FormKind
   }, [state.redirectTo, router]);
 
   const plan = plans.find((p) => p.id === params.get("plan"));
+  const prefill: Record<string, string> = { email: (params.get("email") ?? "").slice(0, 300) };
   const fields = presets[kind];
   const err = state.errors ?? {};
 
@@ -97,9 +98,9 @@ export function LeadForm({ kind, inline = false, hidden = {} }: { kind: FormKind
       {state.status === "error" && state.message && <div className="alert err" role="alert">{state.message}</div>}
 
       {inline ? (
-        fields.map((f) => <Field key={f.name} f={f} error={err[f.name]} />)
+        fields.map((f) => <Field key={f.name} f={f} error={err[f.name]} initial={prefill[f.name]} />)
       ) : (
-        <Rows fields={fields} err={err} />
+        <Rows fields={fields} err={err} prefill={prefill} />
       )}
 
       <div>
@@ -120,7 +121,7 @@ function keepValues(e: FormEvent<HTMLFormElement>, action: (fd: FormData) => voi
   startTransition(() => action(fd));
 }
 
-function Rows({ fields, err }: { fields: FieldDef[]; err: Record<string, string> }) {
+function Rows({ fields, err, prefill }: { fields: FieldDef[]; err: Record<string, string>; prefill: Record<string, string> }) {
   const out: React.ReactNode[] = [];
   for (let i = 0; i < fields.length; i++) {
     const f = fields[i];
@@ -128,17 +129,17 @@ function Rows({ fields, err }: { fields: FieldDef[]; err: Record<string, string>
     if (f.half && next?.half) {
       out.push(
         <div className="form-row" key={f.name}>
-          <Field f={f} error={err[f.name]} />
-          <Field f={next} error={err[next.name]} />
+          <Field f={f} error={err[f.name]} initial={prefill[f.name]} />
+          <Field f={next} error={err[next.name]} initial={prefill[next.name]} />
         </div>,
       );
       i++;
-    } else out.push(<Field key={f.name} f={f} error={err[f.name]} />);
+    } else out.push(<Field key={f.name} f={f} error={err[f.name]} initial={prefill[f.name]} />);
   }
   return <>{out}</>;
 }
 
-function Field({ f, error }: { f: FieldDef; error?: string }) {
+function Field({ f, error, initial }: { f: FieldDef; error?: string; initial?: string }) {
   const id = `f-${f.name}`;
   const common = {
     id,
@@ -158,7 +159,7 @@ function Field({ f, error }: { f: FieldDef; error?: string }) {
           {f.options!.map((o) => <option key={o}>{o}</option>)}
         </select>
       ) : (
-        <input {...common} type={f.type ?? "text"} autoComplete={f.autoComplete} maxLength={300} />
+        <input {...common} type={f.type ?? "text"} autoComplete={f.autoComplete} maxLength={300} defaultValue={initial || undefined} />
       )}
       {error && <div className="error" id={`${id}-err`}>{error}</div>}
     </div>
