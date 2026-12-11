@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { CompareFootnote, CompareTable, CtaBand, Faq, PageHero, PlanGrid, SectionHead } from "@/components/Blocks";
+import { CompareFootnote, CompareTable, CtaBand, Faq, PlanGrid, SectionHead } from "@/components/Blocks";
 import { pricingFaqs } from "@/content/marketing";
+import { PricingIntro } from "@/components/PricingIntro";
 
 export const metadata: Metadata = { title: "Plans and pricing", description: "Church website plans with no upfront design cost, from self-managed websites to full marketing support." };
 
 export default function PricingPage() {
   return (
     <>
-      <PageHero eyebrow="$0 upfront design" title="Simple plans for every ministry" lead="Your monthly plan covers the design and build of your website, so there is nothing large to pay before launch." />
+      <PricingIntro />
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="Website plans" title="Start with a TechMinistry website" lead="Every plan includes the full platform, hosting, and support." />
