@@ -64,7 +64,12 @@ p { margin: 0 0 1em; }
 
 /* Top bar and header */
 .topbar { background: var(--brand-dark); color: #d6e5e1; font-size: 0.85rem; }
-.topbar .container { display: flex; justify-content: flex-end; gap: 20px; padding: 6px 0; flex-wrap: wrap; }
+.topbar .container { display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 6px 0; }
+.topbar-call { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+.topbar-call svg { color: var(--accent); }
+.topbar-call:hover { text-decoration: underline; }
+.topbar .topbar-signin { padding: 3px 12px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; font-weight: 600; }
+.topbar .topbar-signin:hover { background: rgba(255, 255, 255, 0.1); }
 .topbar a { color: #fff; text-decoration: none; }
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(251, 248, 243, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
@@ -232,7 +237,7 @@ p { margin: 0 0 1em; }
   .section { padding: 56px 0; }
   .hero { padding: 64px 0; }
   .split, .grid-2, .form-row { grid-template-columns: 1fr; gap: 24px; }
-  .topbar .container { justify-content: center; }
+  .topbar .container { justify-content: space-between; }
 }
 @media (max-width: 480px) {
   body { font-size: 16px; }
