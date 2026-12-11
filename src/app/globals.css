@@ -153,6 +153,7 @@ p { margin: 0 0 1em; }
 .chip { border: 1px solid var(--line); background: var(--white); border-radius: 999px; padding: 8px 16px; cursor: pointer; font: inherit; font-weight: 600; color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+@media (min-width: 1100px) { #designs .gallery { grid-template-columns: repeat(4, 1fr); } #designs .filters { justify-content: center; } }
 .design-card { padding: 0; overflow: hidden; }
 .design-card .meta { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
 .design-card .meta span { font-size: 0.85rem; color: var(--ink-soft); text-transform: capitalize; }
@@ -388,3 +389,6 @@ p { margin: 0 0 1em; }
 .sticky-cta button { border: 0; background: none; font-size: 1.3rem; line-height: 1; color: var(--ink-soft); cursor: pointer; padding: 4px 8px; }
 @media (max-width: 560px) { .sticky-cta { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; } .sticky-cta > span { white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { .org-panel, .org-badge, .gallery .design-card, .preview-scroll { animation: none; opacity: 1; } .sticky-cta { transition: none; } }
+
+.org .shelf-pill { background: var(--accent); }
+#designs .design-card .meta { flex-direction: column; align-items: flex-start; gap: 8px; }

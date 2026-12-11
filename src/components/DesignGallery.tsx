@@ -13,7 +13,7 @@ const filters: { id: "all" | DesignCategory; label: string }[] = [
   { id: "school", label: "Schools" },
 ];
 
-const PAGE = 9;
+const PAGE = 8;
 
 // Filterable design gallery. The filter lives in the URL (?type=church) so filtered views can be shared.
 export function DesignGallery({ limit }: { limit?: number }) {

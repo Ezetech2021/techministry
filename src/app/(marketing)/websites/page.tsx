@@ -43,7 +43,7 @@ export default function WebsitesPage() {
       </section>
       <section className="section alt" id="designs">
         <div className="container">
-          <SectionHead title="Browse designs" lead="Choose a design to see a full-page preview." />
+          <SectionHead center title="Browse designs" lead="Choose a design to see a full-page preview." />
           <Suspense><DesignGallery /></Suspense>
         </div>
       </section>
