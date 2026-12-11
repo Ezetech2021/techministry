@@ -4,9 +4,9 @@ import { Suspense } from "react";
 import { CtaBand, Faq, PageHero, SectionHead } from "@/components/Blocks";
 import { DesignGallery } from "@/components/DesignGallery";
 import { Shelf } from "@/components/Shelf";
-import { Tabs } from "@/components/Tabs";
+import { OrgShowcase } from "@/components/OrgShowcase";
 import { designTabs } from "@/content/shelves";
-import { audiences, websiteFaqs } from "@/content/marketing";
+import { websiteFaqs } from "@/content/marketing";
 
 export const metadata: Metadata = { title: "Church and ministry website designs", description: "Browse TechMinistry starter designs for churches, ministries, nonprofits, and schools." };
 
@@ -25,22 +25,8 @@ export default function WebsitesPage() {
       </PageHero>
       <section className="section">
         <div className="container">
-          <SectionHead title="Made for your kind of organization" />
-          <Tabs
-            tabs={Object.entries(audiences).map(([slug, a]) => ({
-              label: a.label,
-              content: (
-                <div className="card split">
-                  <div>
-                    <h3>{a.title}</h3>
-                    <p>{a.intro}</p>
-                    <Link href={`/${slug}`} className="btn btn-secondary">Learn more</Link>
-                  </div>
-                  <ul className="checklist">{a.features.map(([t]) => <li key={t}>{t}</li>)}</ul>
-                </div>
-              ),
-            }))}
-          />
+          <SectionHead center title="Made for your kind of organization" lead="Pick your type of organization to see what comes built in." />
+          <OrgShowcase />
         </div>
       </section>
       <section className="section alt">

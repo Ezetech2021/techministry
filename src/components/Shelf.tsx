@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { DesignThumb } from "@/components/DesignThumb";
+import { PillTabs } from "@/components/PillTabs";
 import { designs } from "@/content/marketing";
 
 export type ShelfItem = {
@@ -23,16 +24,9 @@ const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect
 // Tabbed card shelf: pill tabs swap a horizontally scrolling track of cards.
 export function Shelf({ tabs, label }: { tabs: ShelfTab[]; label: string }) {
   const [active, setActive] = useState(0);
-  const [pill, setPill] = useState({ left: 0, width: 0 });
   const [edges, setEdges] = useState({ start: true, end: true });
   const id = useId();
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const track = useRef<HTMLDivElement>(null);
-
-  const measurePill = useCallback(() => {
-    const b = tabRefs.current[active];
-    if (b) setPill({ left: b.offsetLeft, width: b.offsetWidth });
-  }, [active]);
 
   const measureEdges = useCallback(() => {
     const t = track.current;
@@ -41,23 +35,15 @@ export function Shelf({ tabs, label }: { tabs: ShelfTab[]; label: string }) {
   }, []);
 
   useIsoLayout(() => {
-    measurePill();
     const t = track.current;
     if (t) t.scrollLeft = 0; // each tab starts at its first card
     measureEdges();
-  }, [active, measurePill, measureEdges]);
+  }, [active, measureEdges]);
 
   useEffect(() => {
-    const onResize = () => { measurePill(); measureEdges(); };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [measurePill, measureEdges]);
-
-  const select = (i: number, focus = false) => {
-    const n = (i + tabs.length) % tabs.length;
-    setActive(n);
-    if (focus) tabRefs.current[n]?.focus();
-  };
+    window.addEventListener("resize", measureEdges);
+    return () => window.removeEventListener("resize", measureEdges);
+  }, [measureEdges]);
 
   const step = (dir: 1 | -1) => {
     const t = track.current;
@@ -66,31 +52,7 @@ export function Shelf({ tabs, label }: { tabs: ShelfTab[]; label: string }) {
 
   return (
     <div className="shelf">
-      {tabs.length > 1 && (
-        <div className="shelf-tabs" role="tablist" aria-label={label}>
-          <span className="shelf-pill" aria-hidden style={{ transform: `translateX(${pill.left}px)`, width: pill.width }} />
-          {tabs.map((t, i) => (
-            <button
-              key={t.label}
-              ref={(el) => { tabRefs.current[i] = el; }}
-              role="tab"
-              id={`${id}-tab-${i}`}
-              aria-selected={i === active}
-              aria-controls={`${id}-panel`}
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => select(i)}
-              onKeyDown={(e) => {
-                if (e.key === "ArrowRight") { e.preventDefault(); select(active + 1, true); }
-                if (e.key === "ArrowLeft") { e.preventDefault(); select(active - 1, true); }
-                if (e.key === "Home") { e.preventDefault(); select(0, true); }
-                if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true); }
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-      )}
+      {tabs.length > 1 && <PillTabs labels={tabs.map((t) => t.label)} active={active} onChange={setActive} label={label} idBase={id} />}
       <div className="shelf-stage" id={`${id}-panel`} role={tabs.length > 1 ? "tabpanel" : undefined} aria-labelledby={tabs.length > 1 ? `${id}-tab-${active}` : undefined}>
         <div className="shelf-track" ref={track} onScroll={measureEdges} key={active}>
           {tabs[active].items.map((it) => <ShelfCard key={it.title} it={it} />)}
